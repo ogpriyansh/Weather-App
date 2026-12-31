@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1020"><meta name="description" content="Live weather and forecasts for locations across India.">
+  <title>Monsoon — India Weather</title><script src="theme-init.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a1020%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=727/%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="enhance.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">☀</span><span>monsoon<small>India weather</small></span></a>
+    <div class="nav-label">Workspace</div>
+    <nav>
+      <a class="nav-link active" href="index.html"><span>⌂</span> Overview</a>
+      <a class="nav-link" href="forecast.html"><span>◷</span> Forecast</a>
+      <a class="nav-link" href="places.html"><span>⌖</span> My places</a>
+      <a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="api-note"><span class="live-dot"></span> Live weather data<br><small>Powered by Open-Meteo</small></div><div class="sidebar-foot">Made for every corner of India 🇮🇳</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow" id="today-label">India · local weather</div><h1>Weather overview</h1></div><div class="top-actions"><button class="icon-btn" id="theme-toggle" aria-label="Change theme" title="Change theme">◐</button><a class="avatar" href="settings.html">IN</a></div></header>
+    <section class="search-row"><div class="search-wrap"><span>⌕</span><input id="location-search" type="search" placeholder="Search any city, town or village in India…" autocomplete="off"><kbd title="Press / to search">/</kbd><div id="search-results" class="search-results hidden"></div></div><button class="button button-secondary" id="locate-btn">◎ <span>Use my location</span></button></section>
+    <div id="status" class="status" role="status">Loading weather…</div>
+    <section class="hero-grid">
+      <article class="weather-hero panel">
+        <div class="hero-top"><div><div class="eyebrow">Current weather</div><h2 id="place-name">Ahmedabad, Gujarat</h2><p id="place-meta" class="muted">India · —</p></div><span id="condition-icon" class="weather-icon">☀️</span></div>
+        <div class="temperature-line"><strong id="temperature">--°</strong><div><div id="condition" class="condition">Loading…</div><div class="muted">Feels like <span id="feels-like">--°</span></div></div></div>
+        <div class="insight" id="insight"></div>
+        <div class="hero-bottom"><span>H <b id="today-high">--°</b></span><span>L <b id="today-low">--°</b></span><span class="muted" id="updated-at">Updating…</span></div>
+      </article>
+      <article class="panel sun-panel"><div class="panel-heading"><div><div class="eyebrow">Daylight</div><h3>Sunrise & sunset</h3></div></div><div class="sun-graphic" id="sun-arc"></div><div class="sun-times"><div><small>Sunrise</small><strong id="sunrise">--:--</strong></div><div><small>Sunset</small><strong id="sunset">--:--</strong></div></div><p class="muted tiny" id="daylight-length">Local solar times</p></article>
+    </section>
+    <section class="section-block"><div class="section-heading"><div><div class="eyebrow">At a glance</div><h2>Weather details</h2></div><a href="forecast.html" class="text-link">Full forecast ↗</a></div>
+      <div class="metrics-grid"><article class="metric panel rise" style="--i:0"><span class="metric-icon">💧</span><small>Humidity</small><strong id="humidity">--</strong><span class="muted tiny" id="hum-sub">Relative humidity</span><span class="bar"><i id="bar-humidity"></i></span></article>
+        <article class="metric panel rise" style="--i:1"><span class="metric-icon">🌬️</span><small>Wind</small><strong id="wind">--</strong><span class="muted tiny" id="wind-direction">Wind conditions</span></article>
+        <article class="metric panel rise" style="--i:2"><span class="metric-icon">🌧️</span><small>Rain chance</small><strong id="rain-chance">--</strong><span class="muted tiny" id="rc-sub">Next 12 hours</span><span class="bar"><i id="bar-rain"></i></span></article>
+        <article class="metric panel rise" style="--i:3"><span class="metric-icon">☔</span><small>Precipitation</small><strong id="rain">--</strong><span class="muted tiny" id="p-sub">Right now</span></article>
+        <article class="metric panel rise" style="--i:4"><span class="metric-icon">☁️</span><small>Cloud cover</small><strong id="cloud">--</strong><span class="muted tiny" id="c-sub">Sky coverage</span><span class="bar"><i id="bar-cloud"></i></span></article>
+        <article class="metric panel rise" style="--i:5"><span class="metric-icon">🕶️</span><small>UV index</small><strong id="uv">--</strong><span class="muted tiny" id="uv-label">Today’s peak</span><span class="bar"><i id="bar-uv"></i></span></article>
+      </div>
+    </section>
+    <section class="section-block"><div class="section-heading"><div><div class="eyebrow">Next hours</div><h2>Hourly outlook</h2></div><a href="forecast.html" class="text-link">See 7 days ↗</a></div><div id="hourly-strip" class="hourly-strip panel"><div class="loading-line">Getting hourly forecast…</div></div></section>
+    <footer class="footer">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. Forecasts are estimates and may differ from local observations.</footer>
+  </main>
+</div><script src="app.js"></script><script src="enhance.js"></script><script src="home.js"></script>
+</body></html>

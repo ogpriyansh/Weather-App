@@ -1,0 +1,10 @@
+document.addEventListener('DOMContentLoaded',()=>{const M=Monsoon;M.initCommon();const $=id=>document.getElementById(id);
+ const themes=()=>{$('theme-grid').innerHTML=M.THEMES.map(t=>`<button class="theme-card" data-t="${t.id}" aria-pressed="${M.state.theme===t.id}"><i style="background:${t.bg}"></i><span>${t.name}${M.state.theme===t.id?'<b>✓</b>':''}</span></button>`).join('');
+  $('theme-grid').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{M.set({theme:b.dataset.t});M.applyTheme();themes();accents()})};
+ const accents=()=>{$('accent-row').innerHTML=M.ACCENTS.map(([c,n])=>`<button class="swatch" title="${n}" aria-label="${n}" aria-pressed="${M.state.accent===c}" data-c="${c}" style="--c:${c||'var(--accent)'}"></button>`).join('');
+  $('accent-row').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{M.set({accent:b.dataset.c});M.applyTheme();accents()})};
+ window.renderThemes=()=>{themes();accents()};themes();accents();
+ const units=()=>{document.querySelectorAll('#unit-seg [data-u]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===M.state.unit));const u=$('unit-toggle');if(u)u.textContent=M.state.unit==='fahrenheit'?'°F':'°C'};
+ document.querySelectorAll('#unit-seg [data-u]').forEach(b=>b.onclick=()=>{M.set({unit:b.dataset.u});units();M.toast('Showing '+(b.dataset.u==='celsius'?'Celsius':'Fahrenheit'))});units();
+ const fxs=$('fx-switch');fxs.setAttribute('aria-checked',M.state.fx);fxs.onclick=()=>{M.set({fx:!M.state.fx});fxs.setAttribute('aria-checked',M.state.fx);M.fx.refresh();M.toast('Weather effects '+(M.state.fx?'on':'off'))};
+ $('clear-data').onclick=()=>{if(confirm('Clear saved places and reset all preferences?')){M.reset();M.applyTheme();themes();accents();units();fxs.setAttribute('aria-checked',true);$('settings-message').textContent='Everything was reset to defaults.';M.toast('Preferences reset')}}});
